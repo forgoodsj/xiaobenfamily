@@ -1,0 +1,40 @@
+<view class="page record-page">
+  <view class="hero">
+    <view class="eyebrow">完成以后记一下</view>
+    <view class="title">训练记录</view>
+    <view class="subtitle">{{exerciseName}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="metric-grid">
+      <view>
+        <view class="label">组数</view>
+        <input class="input" type="number" value="{{form.sets}}" data-field="sets" bindinput="updateField" placeholder="4" />
+      </view>
+      <view>
+        <view class="label">每组次数</view>
+        <input class="input" type="number" value="{{form.reps}}" data-field="reps" bindinput="updateField" placeholder="12" />
+      </view>
+      <view>
+        <view class="label">重量 kg</view>
+        <input class="input" type="digit" value="{{form.weight}}" data-field="weight" bindinput="updateField" placeholder="0" />
+      </view>
+      <view>
+        <view class="label">时长 分钟</view>
+        <input class="input" type="number" value="{{form.durationMinutes}}" data-field="durationMinutes" bindinput="updateField" placeholder="15" />
+      </view>
+    </view>
+
+    <view class="label">体感</view>
+    <view class="feeling-row">
+      <button class="feeling-button {{form.feeling === '轻松' ? 'active' : ''}}" data-value="轻松" bindtap="setFeeling">轻松</button>
+      <button class="feeling-button {{form.feeling === '正常' ? 'active' : ''}}" data-value="正常" bindtap="setFeeling">正常</button>
+      <button class="feeling-button {{form.feeling === '很累' ? 'active' : ''}}" data-value="很累" bindtap="setFeeling">很累</button>
+    </view>
+
+    <view class="label">备注</view>
+    <textarea class="textarea" value="{{form.notes}}" data-field="notes" bindinput="updateField" placeholder="今天的状态、动作质量等"></textarea>
+
+    <button class="primary-button save-button" loading="{{saving}}" bindtap="saveRecord">保存记录</button>
+  </view>
+</view>

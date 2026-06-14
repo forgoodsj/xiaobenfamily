@@ -1,0 +1,80 @@
+<view class="page manage-page">
+  <view class="hero">
+    <view class="eyebrow">你的动作资料库</view>
+    <view class="title">动作库</view>
+    <view class="subtitle">维护动作、部位、图片和视频，推荐时会从这里选择。</view>
+  </view>
+
+  <view class="panel section form-panel">
+    <view class="form-head">
+      <view>
+        <view class="form-title">{{editing ? '编辑动作' : '新增动作'}}</view>
+        <view class="form-hint">图片和视频可选，先把核心动作存下来也可以。</view>
+      </view>
+      <button wx:if="{{editing}}" class="mini-button" bindtap="resetForm">取消</button>
+    </view>
+
+    <view class="label">名称</view>
+    <input class="input" value="{{form.name}}" data-field="name" bindinput="updateField" placeholder="例如：杠铃卧推" />
+
+    <view class="field-grid">
+      <view>
+        <view class="label">训练部位</view>
+        <input class="input" value="{{form.bodyPart}}" data-field="bodyPart" bindinput="updateField" placeholder="胸部" />
+      </view>
+      <view>
+        <view class="label">器械</view>
+        <input class="input" value="{{form.equipment}}" data-field="equipment" bindinput="updateField" placeholder="哑铃 / 自重" />
+      </view>
+    </view>
+
+    <view class="label">图片</view>
+    <view wx:if="{{form.imageUrl}}" class="media-box">
+      <image class="media-preview" src="{{form.imageUrl}}" mode="aspectFill"></image>
+      <button class="ghost-button media-clear" data-field="imageUrl" bindtap="clearMedia">移除图片</button>
+    </view>
+    <button wx:else class="secondary-button" loading="{{uploadingImage}}" bindtap="chooseImage">上传动作图片</button>
+
+    <view class="label">视频</view>
+    <view wx:if="{{form.videoUrl}}" class="media-box">
+      <video class="media-preview" src="{{form.videoUrl}}" controls></video>
+      <button class="ghost-button media-clear" data-field="videoUrl" bindtap="clearMedia">移除视频</button>
+    </view>
+    <button wx:else class="secondary-button" loading="{{uploadingVideo}}" bindtap="chooseVideo">上传动作视频</button>
+
+    <view class="label">视频链接</view>
+    <input class="input" value="{{form.videoUrl}}" data-field="videoUrl" bindinput="updateField" placeholder="也可以粘贴 https://..." />
+
+    <view class="label">备注</view>
+    <textarea class="textarea" value="{{form.notes}}" data-field="notes" bindinput="updateField" placeholder="动作要点、注意事项"></textarea>
+
+    <button class="primary-button form-actions" loading="{{saving}}" bindtap="saveExercise">{{editing ? '保存修改' : '添加动作'}}</button>
+  </view>
+
+  <view class="library-head">
+    <view class="library-title">已维护动作</view>
+    <view class="library-count">{{exercises.length}} 个</view>
+  </view>
+
+  <view wx:if="{{exercises.length === 0}}" class="panel empty">暂无动作</view>
+
+  <view wx:for="{{exercises}}" wx:key="id" class="panel exercise-card">
+    <image wx:if="{{item.imageUrl}}" class="thumb" src="{{item.imageUrl}}" mode="aspectFill"></image>
+    <view wx:else class="thumb thumb-empty">{{item.bodyPart}}</view>
+
+    <view class="card-main">
+      <view class="card-name">{{item.name}}</view>
+      <view class="card-tags">
+        <text class="tag">{{item.bodyPart}}</text>
+        <text wx:if="{{item.equipment}}" class="tag tag-coral">{{item.equipment}}</text>
+      </view>
+      <view wx:if="{{item.videoUrl}}" class="video-url">已配置视频</view>
+      <view wx:if="{{item.notes}}" class="card-notes">{{item.notes}}</view>
+    </view>
+
+    <view class="card-actions">
+      <button class="icon-button" data-exercise="{{item}}" bindtap="editExercise">改</button>
+      <button class="icon-button danger-text" data-exercise="{{item}}" bindtap="deleteExercise">删</button>
+    </view>
+  </view>
+</view>

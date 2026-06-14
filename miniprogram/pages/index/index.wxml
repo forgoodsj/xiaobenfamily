@@ -1,0 +1,60 @@
+<view class="page home-page">
+  <view class="hero">
+    <view class="eyebrow">被动式训练计划</view>
+    <view class="title">今天就练这个</view>
+    <view class="subtitle">不用纠结，系统会优先推荐最近没练过的动作。</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="panel empty">正在选择动作...</view>
+
+  <view wx:if="{{!loading && loadError}}" class="panel empty">
+    <view class="error-title">服务连接失败</view>
+    <view class="error-copy">{{loadError}}</view>
+    <button class="primary-button empty-button" bindtap="loadRecommendation">重试</button>
+  </view>
+
+  <view wx:if="{{!loading && !loadError && exercise}}" class="panel recommendation">
+    <view class="recommendation-top">
+      <view>
+        <view class="small-label">推荐动作</view>
+        <view class="exercise-name">{{exercise.name}}</view>
+      </view>
+      <button class="refresh-button" bindtap="loadRecommendation">换</button>
+    </view>
+
+    <view class="meta">
+      <text class="tag">{{exercise.bodyPart}}</text>
+      <text wx:if="{{exercise.equipment}}" class="tag tag-coral">{{exercise.equipment}}</text>
+    </view>
+
+    <image wx:if="{{exercise.imageUrl}}" class="cover" src="{{exercise.imageUrl}}" mode="aspectFill"></image>
+    <video wx:if="{{!exercise.imageUrl && exercise.videoUrl}}" class="video" src="{{exercise.videoUrl}}" controls></video>
+    <view wx:if="{{!exercise.imageUrl && !exercise.videoUrl}}" class="visual-placeholder">
+      <view class="visual-mark">{{exercise.bodyPart}}</view>
+      <view class="visual-copy">专注动作质量</view>
+    </view>
+
+    <view class="stats">
+      <view class="stat-item">
+        <view class="stat-value">未久练</view>
+        <view class="stat-label">推荐策略</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">1 个</view>
+        <view class="stat-label">只做选择</view>
+      </view>
+    </view>
+
+    <view wx:if="{{exercise.notes}}" class="notes">{{exercise.notes}}</view>
+
+    <view class="actions">
+      <button class="primary-button" bindtap="acceptExercise">我就练这个</button>
+      <button class="ghost-button" bindtap="loadRecommendation">再换一个</button>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && !loadError && !exercise}}" class="panel empty">
+    <view>动作库还是空的</view>
+    <button class="primary-button empty-button" bindtap="goManage">去添加动作</button>
+  </view>
+</view>

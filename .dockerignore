@@ -1,0 +1,10 @@
+.git
+.agents
+.codex
+.superpowers
+node_modules
+web/node_modules
+server/node_modules
+npm-debug.log
+Dockerfile*
+docker-compose*.yml

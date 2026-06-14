@@ -1,0 +1,35 @@
+.record-page {
+  background:
+    radial-gradient(circle at 88% 6%, rgba(140, 224, 201, 0.18), transparent 28%),
+    linear-gradient(180deg, #111816 0%, #16231f 44%, #0d1311 100%);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+
+.feeling-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14rpx;
+}
+
+.feeling-button {
+  min-height: 76rpx;
+  border-radius: 8rpx;
+  color: rgba(243, 247, 242, 0.64);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.feeling-button.active {
+  color: #06100d;
+  background: #8ce0c9;
+}
+
+.save-button {
+  margin-top: 32rpx;
+}

@@ -1,0 +1,11 @@
+{
+  "name": "xiaoben-family-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node tests/domain.test.mjs && node tests/modal.test.mjs",
+    "check": "node --check src/app.js && node --check src/domain.js && node --check scripts/serve.mjs"
+  }
+}

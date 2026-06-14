@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+function test(name, fn) {
+  try {
+    fn();
+    console.log(`ok - ${name}`);
+  } catch (error) {
+    console.error(`not ok - ${name}`);
+    console.error(error);
+    process.exitCode = 1;
+  }
+}
+
+const indexHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const appJs = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+
+test('modal has a visible close button in the top corner', () => {
+  assert.match(indexHtml, /class="modal-close"/);
+  assert.match(indexHtml, /aria-label="关闭弹窗"/);
+  assert.match(indexHtml, /data-close-modal/);
+});
+
+test('cardio recording opens from a button instead of an inline form', () => {
+  const cardioTemplateStart = appJs.indexOf('function cardioTemplate');
+  const cardioTemplateEnd = appJs.indexOf('function cardioFormTemplate');
+  const cardioTemplate = appJs.slice(cardioTemplateStart, cardioTemplateEnd);
+
+  assert.match(appJs, /data-action="open-cardio"/);
+  assert.match(appJs, /记录有氧训练/);
+  assert.doesNotMatch(cardioTemplate, /data-cardio-form/);
+});
+
+test('numeric form placeholders ask the user to fill them in', () => {
+  assert.doesNotMatch(appJs, /placeholder="(?:0|4|12|15|30|3\.5)"/);
+  assert.match(appJs, /name="sets"[\s\S]*placeholder="请填写"/);
+  assert.match(appJs, /name="durationMinutes"[\s\S]*placeholder="请填写"/);
+  assert.match(appJs, /name="distanceKm"[\s\S]*placeholder="请填写"/);
+});
+
+test('recommendation card does not show low-value strategy stats', () => {
+  assert.doesNotMatch(appJs, /stat-grid/);
+  assert.doesNotMatch(appJs, /推荐策略/);
+  assert.doesNotMatch(appJs, /只做选择/);
+});

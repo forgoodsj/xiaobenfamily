@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/manage/index",
+    "pages/record/index",
+    "pages/history/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "训练计划",
+    "navigationBarBackgroundColor": "#0d1311",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0d1311"
+  },
+  "tabBar": {
+    "color": "#8a9991",
+    "selectedColor": "#8ce0c9",
+    "backgroundColor": "#101714",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "推荐"
+      },
+      {
+        "pagePath": "pages/manage/index",
+        "text": "动作库"
+      },
+      {
+        "pagePath": "pages/history/index",
+        "text": "记录"
+      }
+    ]
+  }
+}

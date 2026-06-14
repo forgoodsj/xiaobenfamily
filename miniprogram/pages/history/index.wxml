@@ -1,0 +1,26 @@
+<view class="page history-page">
+  <view class="hero">
+    <view class="eyebrow">训练日志</view>
+    <view class="title">训练记录</view>
+    <view class="subtitle">看得到做过什么，推荐也会少选刚练过的动作。</view>
+  </view>
+
+  <view wx:if="{{records.length === 0}}" class="panel empty">暂无记录</view>
+
+  <view wx:for="{{records}}" wx:key="id" class="panel record-card">
+    <view class="record-head">
+      <view>
+        <view class="record-name">{{item.exerciseName}}</view>
+        <view class="record-time">{{item.displayTime}}</view>
+      </view>
+      <view wx:if="{{item.feeling}}" class="record-feeling">{{item.feeling}}</view>
+    </view>
+    <view class="record-metrics">
+      <text wx:if="{{item.sets}}">{{item.sets}} 组</text>
+      <text wx:if="{{item.reps}}">{{item.reps}} 次</text>
+      <text wx:if="{{item.weight}}">{{item.weight}} kg</text>
+      <text wx:if="{{item.durationMinutes}}">{{item.durationMinutes}} 分钟</text>
+    </view>
+    <view wx:if="{{item.notes}}" class="record-notes">{{item.notes}}</view>
+  </view>
+</view>
