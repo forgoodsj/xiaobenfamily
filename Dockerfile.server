@@ -4,8 +4,7 @@ WORKDIR /app/server
 
 COPY server/package.json ./
 COPY server/src ./src
-COPY server/data ./data
-COPY server/uploads ./uploads
+RUN mkdir -p data uploads
 
 ENV NODE_ENV=production
 ENV PORT=3001
