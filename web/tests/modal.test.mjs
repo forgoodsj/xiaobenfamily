@@ -43,3 +43,14 @@ test('recommendation card does not show low-value strategy stats', () => {
   assert.doesNotMatch(appJs, /推荐策略/);
   assert.doesNotMatch(appJs, /只做选择/);
 });
+
+test('recommendation media uses a segmented image and video viewer', () => {
+  assert.match(appJs, /function mediaTemplate/);
+  assert.match(appJs, /media-segmented/);
+  assert.match(appJs, /data-media-tab="image"/);
+  assert.match(appJs, /data-media-tab="video"/);
+  assert.match(appJs, /class="media-frame"/);
+  assert.match(appJs, /object-fit/);
+  assert.doesNotMatch(appJs, /<img class="visual-placeholder"/);
+  assert.doesNotMatch(appJs, /<video class="visual-placeholder"/);
+});

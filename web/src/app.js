@@ -266,15 +266,33 @@ function recommendationBodyTemplate(role) {
 }
 
 function mediaTemplate(exercise) {
-  if (exercise.imageUrl) {
-    return `<img class="visual-placeholder" src="${escapeHtml(exercise.imageUrl)}" alt="${escapeHtml(exercise.name)}" />`;
-  }
+  const hasImage = Boolean(exercise.imageUrl);
+  const hasVideo = Boolean(exercise.videoUrl);
+  const activeType = hasImage ? 'image' : hasVideo ? 'video' : 'empty';
 
-  if (exercise.videoUrl) {
-    return `<video class="visual-placeholder" src="${escapeHtml(exercise.videoUrl)}" controls></video>`;
-  }
+  const mediaContent = {
+    image: hasImage
+      ? `<img class="media-frame-item media-frame-image" src="${escapeHtml(exercise.imageUrl)}" alt="${escapeHtml(exercise.name)}" style="object-fit: cover;" />`
+      : '',
+    video: hasVideo
+      ? `<video class="media-frame-item media-frame-video" src="${escapeHtml(exercise.videoUrl)}" controls playsinline></video>`
+      : '',
+    empty: `<div class="media-empty" aria-hidden="true">🏋️</div>`
+  }[activeType];
 
-  return `<div class="visual-placeholder" aria-hidden="true">🏋️</div>`;
+  return `
+    <div class="media-viewer" data-media-viewer>
+      <div class="media-frame" data-media-frame>
+        ${mediaContent}
+      </div>
+      ${hasImage && hasVideo ? `
+        <div class="media-segmented" role="tablist" aria-label="动作媒体">
+          <button class="active" type="button" data-media-tab="image" data-image-url="${escapeHtml(exercise.imageUrl)}" data-video-url="${escapeHtml(exercise.videoUrl)}" data-media-name="${escapeHtml(exercise.name)}">图片</button>
+          <button type="button" data-media-tab="video" data-image-url="${escapeHtml(exercise.imageUrl)}" data-video-url="${escapeHtml(exercise.videoUrl)}" data-media-name="${escapeHtml(exercise.name)}">视频</button>
+        </div>
+      ` : ''}
+    </div>
+  `;
 }
 
 function recordFormTemplate(exercise) {
@@ -562,6 +580,10 @@ function bindEvents() {
     button.addEventListener('click', () => deleteExercise(button.dataset.deleteExercise));
   });
 
+  document.querySelectorAll('[data-media-tab]').forEach(button => {
+    button.addEventListener('click', () => switchMedia(button));
+  });
+
   document.querySelectorAll('[data-nav]').forEach(button => {
     button.addEventListener('click', () => {
       if (button.dataset.nav === 'home') {
@@ -582,6 +604,28 @@ function bindEvents() {
       saveExercise(new FormData(exerciseForm));
     });
   }
+}
+
+function switchMedia(button) {
+  const viewer = button.closest('[data-media-viewer]');
+  const frame = viewer?.querySelector('[data-media-frame]');
+  if (!viewer || !frame) return;
+
+  const mediaType = button.dataset.mediaTab;
+  const mediaName = button.dataset.mediaName || '动作媒体';
+  const imageUrl = button.dataset.imageUrl || '';
+  const videoUrl = button.dataset.videoUrl || '';
+
+  viewer.querySelectorAll('[data-media-tab]').forEach(tab => {
+    tab.classList.toggle('active', tab === button);
+  });
+
+  if (mediaType === 'video') {
+    frame.innerHTML = `<video class="media-frame-item media-frame-video" src="${escapeHtml(videoUrl)}" controls playsinline></video>`;
+    return;
+  }
+
+  frame.innerHTML = `<img class="media-frame-item media-frame-image" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(mediaName)}" style="object-fit: cover;" />`;
 }
 
 function handleModule(moduleId) {
