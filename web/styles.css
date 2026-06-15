@@ -555,6 +555,18 @@ button {
     repeating-linear-gradient(120deg, transparent 0 18px, rgba(255, 255, 255, 0.55) 18px 20px);
 }
 
+.media-preview-button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 .media-frame-item {
   display: block;
   width: 100%;
@@ -562,7 +574,7 @@ button {
 }
 
 .media-frame-image {
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .media-frame-video {
@@ -874,6 +886,37 @@ button {
   padding: 52px 18px calc(22px + env(safe-area-inset-bottom));
   border-radius: 22px 22px 0 0;
   text-align: left;
+}
+
+.modal-media {
+  padding: 14px;
+}
+
+.modal-media .modal-card {
+  width: min(100%, 920px);
+  max-height: calc(100vh - 28px);
+  padding: 52px 12px 12px;
+  border-radius: 18px;
+  background: #101615;
+  color: #ffffff;
+}
+
+.modal-media .modal-icon {
+  display: none;
+}
+
+.modal-media .modal-card h2 {
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.modal-media-image {
+  display: block;
+  width: 100%;
+  max-height: calc(100vh - 110px);
+  object-fit: contain;
+  border-radius: 12px;
+  background: #050707;
 }
 
 .modal-sheet .modal-icon {

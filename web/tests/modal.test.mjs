@@ -14,6 +14,7 @@ function test(name, fn) {
 
 const indexHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const appJs = readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+const stylesCss = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 
 test('modal has a visible close button in the top corner', () => {
   assert.match(indexHtml, /class="modal-close"/);
@@ -50,7 +51,10 @@ test('recommendation media uses a segmented image and video viewer', () => {
   assert.match(appJs, /data-media-tab="image"/);
   assert.match(appJs, /data-media-tab="video"/);
   assert.match(appJs, /class="media-frame"/);
-  assert.match(appJs, /object-fit/);
+  assert.match(appJs, /data-image-preview/);
+  assert.match(stylesCss, /\.media-frame-image[\s\S]*object-fit: contain/);
+  assert.match(stylesCss, /\.media-frame-video[\s\S]*object-fit: contain/);
+  assert.doesNotMatch(appJs, /object-fit: cover/);
   assert.doesNotMatch(appJs, /<img class="visual-placeholder"/);
   assert.doesNotMatch(appJs, /<video class="visual-placeholder"/);
 });

@@ -272,7 +272,7 @@ function mediaTemplate(exercise) {
 
   const mediaContent = {
     image: hasImage
-      ? `<img class="media-frame-item media-frame-image" src="${escapeHtml(exercise.imageUrl)}" alt="${escapeHtml(exercise.name)}" style="object-fit: cover;" />`
+      ? `<button class="media-preview-button" type="button" data-image-preview="${escapeHtml(exercise.imageUrl)}" data-image-name="${escapeHtml(exercise.name)}" aria-label="放大查看${escapeHtml(exercise.name)}图片"><img class="media-frame-item media-frame-image" src="${escapeHtml(exercise.imageUrl)}" alt="${escapeHtml(exercise.name)}" /></button>`
       : '',
     video: hasVideo
       ? `<video class="media-frame-item media-frame-video" src="${escapeHtml(exercise.videoUrl)}" controls playsinline></video>`
@@ -584,6 +584,10 @@ function bindEvents() {
     button.addEventListener('click', () => switchMedia(button));
   });
 
+  document.querySelectorAll('[data-image-preview]').forEach(button => {
+    button.addEventListener('click', () => showImagePreview(button.dataset.imagePreview, button.dataset.imageName));
+  });
+
   document.querySelectorAll('[data-nav]').forEach(button => {
     button.addEventListener('click', () => {
       if (button.dataset.nav === 'home') {
@@ -625,7 +629,11 @@ function switchMedia(button) {
     return;
   }
 
-  frame.innerHTML = `<img class="media-frame-item media-frame-image" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(mediaName)}" style="object-fit: cover;" />`;
+  frame.innerHTML = `<button class="media-preview-button" type="button" data-image-preview="${escapeHtml(imageUrl)}" data-image-name="${escapeHtml(mediaName)}" aria-label="放大查看${escapeHtml(mediaName)}图片"><img class="media-frame-item media-frame-image" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(mediaName)}" /></button>`;
+  frame.querySelector('[data-image-preview]')?.addEventListener('click', event => {
+    const trigger = event.currentTarget;
+    showImagePreview(trigger.dataset.imagePreview, trigger.dataset.imageName);
+  });
 }
 
 function handleModule(moduleId) {
@@ -763,7 +771,20 @@ function showComingSoon(title) {
 function hideModal() {
   modal.hidden = true;
   modal.classList.remove('modal-sheet');
+  modal.classList.remove('modal-media');
   modalContent.innerHTML = '';
+}
+
+function showImagePreview(imageUrl, imageName = '动作图片') {
+  if (!imageUrl) return;
+
+  modal.classList.remove('modal-sheet');
+  modal.classList.add('modal-media');
+  modalTitle.textContent = imageName;
+  modalContent.innerHTML = `
+    <img class="modal-media-image" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(imageName)}" />
+  `;
+  modal.hidden = false;
 }
 
 function showRecordModal(exercise) {
