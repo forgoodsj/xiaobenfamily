@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(fileURLToPath(new URL('..', import.meta.url)));
 const port = Number(process.env.PORT || 5173);
+const backendPort = Number(process.env.API_PORT || 3001);
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
@@ -26,7 +27,32 @@ function resolvePath(urlPath) {
   return join(root, normalizedPath);
 }
 
+function proxyToBackend(req, res) {
+  const proxyReq = http.request({
+    hostname: '127.0.0.1',
+    port: backendPort,
+    path: req.url,
+    method: req.method,
+    headers: req.headers
+  }, proxyRes => {
+    res.writeHead(proxyRes.statusCode || 502, proxyRes.headers);
+    proxyRes.pipe(res);
+  });
+
+  proxyReq.on('error', () => {
+    res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Backend unavailable');
+  });
+
+  req.pipe(proxyReq);
+}
+
 const server = http.createServer(async (req, res) => {
+  if (req.url?.startsWith('/api/') || req.url?.startsWith('/uploads/')) {
+    proxyToBackend(req, res);
+    return;
+  }
+
   const filePath = resolvePath(req.url || '/');
 
   try {

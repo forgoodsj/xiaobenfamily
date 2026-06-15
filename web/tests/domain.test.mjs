@@ -6,6 +6,7 @@ import {
   getNoRecommendationCopy,
   getRecordModalTitle,
   getModuleAction,
+  normalizeMediaUrl,
   normalizeRole,
   normalizeRoles,
   normalizeGreeting,
@@ -91,6 +92,35 @@ test('normalizes available recommendations', () => {
       notes: '保持肩胛稳定',
       imageUrl: '',
       videoUrl: ''
+    }
+  );
+});
+
+test('normalizes media URLs from uploads paths and quoted values', () => {
+  assert.equal(normalizeMediaUrl('/uploads/demo.png'), '/uploads/demo.png');
+  assert.equal(normalizeMediaUrl('http://127.0.0.1:3001/uploads/demo.mp4'), 'http://127.0.0.1:3001/uploads/demo.mp4');
+  assert.equal(normalizeMediaUrl('"C:/uploads/demo.mp4'), '/uploads/demo.mp4');
+  assert.equal(normalizeMediaUrl("'C:\\uploads\\demo.png'"), '/uploads/demo.png');
+});
+
+test('normalizes recommendation media URLs', () => {
+  assert.deepEqual(
+    normalizeRecommendation({
+      exercise: {
+        id: 'ex_media',
+        name: 'media exercise',
+        imageUrl: '"C:/uploads/demo.png"',
+        videoUrl: 'C:\\uploads\\demo.mp4'
+      }
+    }),
+    {
+      id: 'ex_media',
+      name: 'media exercise',
+      bodyPart: '',
+      equipment: '',
+      notes: '',
+      imageUrl: '/uploads/demo.png',
+      videoUrl: '/uploads/demo.mp4'
     }
   );
 });

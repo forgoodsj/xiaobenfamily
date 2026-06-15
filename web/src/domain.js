@@ -28,6 +28,25 @@ export function buildApiUrl(baseUrl, path) {
   return `${cleanBase}/${cleanPath}`;
 }
 
+export function normalizeMediaUrl(value) {
+  const rawValue = String(value || '').trim();
+  if (!rawValue) return '';
+
+  const unquotedValue = rawValue.replace(/^["']+|["']+$/g, '').trim();
+  if (!unquotedValue) return '';
+
+  if (/^https?:\/\//i.test(unquotedValue) || unquotedValue.startsWith('/uploads/')) {
+    return unquotedValue;
+  }
+
+  const uploadMatch = unquotedValue.match(/(?:^|[\\/])uploads[\\/]+([^\\/]+)$/i);
+  if (uploadMatch) {
+    return `/uploads/${uploadMatch[1]}`;
+  }
+
+  return unquotedValue;
+}
+
 export function buildRecommendationPath(roleId, skipExerciseId = '') {
   const params = new URLSearchParams({ roleId: String(roleId || DEFAULT_ROLE_ID) });
   if (skipExerciseId) {
@@ -46,8 +65,8 @@ export function normalizeRecommendation(data) {
     bodyPart: String(exercise.bodyPart || ''),
     equipment: String(exercise.equipment || ''),
     notes: String(exercise.notes || ''),
-    imageUrl: String(exercise.imageUrl || ''),
-    videoUrl: String(exercise.videoUrl || '')
+    imageUrl: normalizeMediaUrl(exercise.imageUrl),
+    videoUrl: normalizeMediaUrl(exercise.videoUrl)
   };
 }
 
@@ -59,8 +78,8 @@ export function normalizeExercises(data) {
     bodyPart: String(exercise.bodyPart || ''),
     equipment: String(exercise.equipment || ''),
     notes: String(exercise.notes || ''),
-    imageUrl: String(exercise.imageUrl || ''),
-    videoUrl: String(exercise.videoUrl || '')
+    imageUrl: normalizeMediaUrl(exercise.imageUrl),
+    videoUrl: normalizeMediaUrl(exercise.videoUrl)
   }));
 }
 
@@ -186,8 +205,8 @@ export function validateExercisePayload(input) {
     bodyPart: String(input.bodyPart || '').trim(),
     equipment: String(input.equipment || '').trim(),
     notes: String(input.notes || '').trim(),
-    imageUrl: String(input.imageUrl || '').trim(),
-    videoUrl: String(input.videoUrl || '').trim()
+    imageUrl: normalizeMediaUrl(input.imageUrl),
+    videoUrl: normalizeMediaUrl(input.videoUrl)
   };
 
   if (!payload.name) {
