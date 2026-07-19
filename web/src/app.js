@@ -881,7 +881,7 @@ async function loadRecommendation(options = {}) {
     setState({
       exercise: normalizeRecommendation(data),
       loading: false,
-      savedMessage: data.cycled ? '今天已经换了一圈啦，重新从候选动作里推荐。' : ''
+      savedMessage: options.savedMessage || (data.cycled ? '今天已经换了一圈啦，重新从候选动作里推荐。' : '')
     });
   } catch (error) {
     setState({ exercise: null, error: error.message, loading: false });
@@ -974,12 +974,12 @@ async function saveRecord(formData) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    setState({
-      saving: false,
-      recording: false,
-      savedMessage: '记录完成，今天也认真变强了一点。'
-    });
     hideModal();
+    setState({ saving: false, recording: false });
+    await loadRecommendation({
+      skipCurrent: true,
+      savedMessage: '记录完成，已经给你换好下一个动作。'
+    });
   } catch (error) {
     setState({ saving: false, error: error.message });
   }

@@ -58,3 +58,14 @@ test('recommendation media uses a segmented image and video viewer', () => {
   assert.doesNotMatch(appJs, /<img class="visual-placeholder"/);
   assert.doesNotMatch(appJs, /<video class="visual-placeholder"/);
 });
+
+test('saving a workout automatically loads the next recommendation', () => {
+  const saveRecordStart = appJs.indexOf('async function saveRecord');
+  const saveRecordEnd = appJs.indexOf('async function saveCardio');
+  const saveRecord = appJs.slice(saveRecordStart, saveRecordEnd);
+
+  assert.match(saveRecord, /await requestJson\('\/api\/workout-records'/);
+  assert.match(saveRecord, /hideModal\(\)/);
+  assert.match(saveRecord, /await loadRecommendation\(\{\s*skipCurrent: true/);
+  assert.match(saveRecord, /已经给你换好下一个动作/);
+});
